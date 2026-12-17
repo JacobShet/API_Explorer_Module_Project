@@ -159,7 +159,7 @@ def explore_jsonplaceholder():
     print("\n=== API 1: JSONPlaceholder ===")
     client = JSONPlaceholderClient()
     try:
-        # TODO 1: GET all users
+        # GET all users
         # Endpoint: GET /users
         # Print each user's name and email
         # Expected: 200 OK, list of 10 users
@@ -172,7 +172,7 @@ def explore_jsonplaceholder():
             print()
         print("=" * 60)
 
-        # TODO 2: GET posts by a specific user
+        # GET posts by a specific user
         # Endpoint: GET /posts?userId=<number>
         # Print the count and first post title
         posts = client.get_user_posts(5)
@@ -193,9 +193,8 @@ def explore_jsonplaceholder():
             print("This user has no posts.")
         print("=" * 60)
 
-        # TODO 3: POST a new post
+        # POST a new post
         # Endpoint: POST /posts
-        # Body: {"title": "...", "body": "...", "userId": 1}
         # Print the status code and returned id
         post = client.create_post(1, "New Post", "This is a new module project post.")
         print()
@@ -214,7 +213,7 @@ def explore_pokeapi():
     print("\n=== API 2: PokeAPI ===")
     client = PokeAPIClient()
     try:
-        # TODO 4: GET a specific Pokémon (try ID 1 = Bulbasaur, or 25 = Pikachu)
+        # GET a specific Pokémon
         # Endpoint: GET /pokemon/<id>
         # Print: name, height, weight, list of abilities
         pokemon = client.get_pokemon(249)
@@ -226,7 +225,7 @@ def explore_pokeapi():
         print(f"    Type: {pokemon['types'][0]['type']['name'].title()}")
         print("=" * 60)
 
-        # TODO 5: Follow the first type URL from the Pokémon response
+        # Follow the first type URL from the Pokémon response
         # The URL is at pokemon["types"][0]["type"]["url"]
         # Print: type name, first 5 Pokémon of that type
         type_url = pokemon["types"][0]["type"]["url"]
@@ -243,7 +242,7 @@ def explore_pokeapi():
         print(f"    Legendary Status: {pokemon_species['is_legendary']}")
         print(f"        Capture Rate: {pokemon_species['capture_rate']}")
         print("=" * 60)
-        # TODO 6: Document the response structure in a comment below:
+        # Document the response structure in a comment below:
         # Top-level keys in the /pokemon response:
         # id, name, base_experience, height, is_default, order, weight,
         # abilities, past_abilities, forms, game_indices, held_items,
@@ -261,7 +260,7 @@ def explore_restcountries():
     print("\n=== API 3: REST Countries ===")
     client = RestCountriesClient()
     try:
-        # TODO 7: GET a country by name (try "Japan" or any country you like)
+        # GET a country by name
         # Endpoint: GET /name/<country_name>
         # Print: official name, capital, population, region
         country = client.get_country("Japan")
@@ -274,7 +273,7 @@ def explore_restcountries():
             print("That country does not exist.")
         print("=" * 60)
 
-        # TODO 8: GET all countries in a region (try "Europe" or "Asia")
+        # GET all countries in a region
         # Endpoint: GET /region/<region_name>
         # Print: count, first 10 country names alphabetically
         region_name = "Asia"
@@ -286,7 +285,8 @@ def explore_restcountries():
         for country in countries:
             print("-", country)
         print("=" * 60)
-        # TODO 9: Handle an error
+        
+        # Handle an error
         # Try a country name that doesn't exist
         # Handle the response gracefully (don't crash)
         country = client.get_country("Japasia")
