@@ -1,11 +1,6 @@
 """
 Module 4 Project — Part 1: API Exploration
 Explore 3 public APIs and document what you find.
-
-Instructions:
-- Fill in each TODO section
-- Run the script to verify your code works
-- Document your findings in comments and print statements
 """
 
 import os
